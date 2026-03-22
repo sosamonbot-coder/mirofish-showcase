@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiroFish — AI Society Simulator</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a0a12; color: #e0e0e0; font-family: -apple-system, system-ui, sans-serif; line-height: 1.6; }
+  
+  .hero {
+    text-align: center; padding: 80px 24px 60px;
+    background: linear-gradient(180deg, #0f0f1a 0%, #0a0a12 100%);
+  }
+  .hero .logo { font-size: 64px; margin-bottom: 16px; }
+  .hero h1 { font-size: 42px; font-weight: 800; margin-bottom: 8px; }
+  .hero h1 span { background: linear-gradient(135deg, #3b82f6, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero .tagline { font-size: 18px; color: #888; max-width: 600px; margin: 0 auto 32px; }
+  .hero .stats { display: flex; justify-content: center; gap: 32px; margin-top: 24px; }
+  .hero .stat { text-align: center; }
+  .hero .stat .num { font-size: 28px; font-weight: 700; color: #fff; }
+  .hero .stat .label { font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: 1px; }
+  
+  .cta { display: inline-block; background: #3b82f6; color: #fff; padding: 14px 32px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 16px; margin: 8px; transition: all 0.2s; }
+  .cta:hover { background: #2563eb; transform: scale(1.03); }
+  .cta.secondary { background: rgba(255,255,255,0.1); }
+  
+  section { max-width: 900px; margin: 0 auto; padding: 60px 24px; }
+  section h2 { font-size: 28px; font-weight: 700; margin-bottom: 16px; }
+  section h2 span { color: #8b5cf6; }
+  
+  .what-it-does { background: rgba(255,255,255,0.03); border-radius: 20px; padding: 40px; margin: 40px auto; max-width: 900px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-top: 24px; }
+  .step { background: rgba(255,255,255,0.04); border-radius: 14px; padding: 24px; border: 1px solid rgba(255,255,255,0.06); }
+  .step .num { font-size: 32px; font-weight: 800; color: #3b82f6; margin-bottom: 8px; }
+  .step h3 { font-size: 16px; margin-bottom: 8px; }
+  .step p { font-size: 14px; color: #888; }
+  
+  .tech-stack { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+  .tech { background: rgba(139,92,246,0.12); color: #c4b5fd; padding: 6px 14px; border-radius: 20px; font-size: 13px; border: 1px solid rgba(139,92,246,0.2); }
+  
+  .creator { background: rgba(255,255,255,0.03); border-radius: 20px; padding: 40px; margin: 40px auto; max-width: 900px; display: flex; gap: 24px; align-items: center; }
+  .creator img { width: 100px; height: 100px; border-radius: 50%; border: 3px solid #3b82f6; }
+  .creator .info h3 { font-size: 20px; margin-bottom: 4px; }
+  .creator .info p { color: #888; font-size: 14px; }
+  .creator .info .links { margin-top: 8px; }
+  .creator .info .links a { color: #3b82f6; text-decoration: none; margin-right: 16px; font-size: 14px; }
+  
+  .use-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 24px; }
+  .use-case { background: rgba(255,255,255,0.04); border-radius: 14px; padding: 20px; border: 1px solid rgba(255,255,255,0.06); }
+  .use-case .icon { font-size: 28px; margin-bottom: 8px; }
+  .use-case h3 { font-size: 15px; margin-bottom: 6px; }
+  .use-case p { font-size: 13px; color: #888; }
+  
+  .architecture { background: #0d0d18; border-radius: 16px; padding: 32px; margin: 24px 0; font-family: 'SF Mono', monospace; font-size: 13px; color: #8b5cf6; line-height: 1.8; white-space: pre-wrap; border: 1px solid rgba(139,92,246,0.15); }
+  
+  .funding { text-align: center; padding: 40px; background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.08)); border-radius: 20px; margin: 40px auto; max-width: 900px; }
+  .funding .amount { font-size: 48px; font-weight: 800; background: linear-gradient(135deg, #22c55e, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .funding .from { color: #888; font-size: 16px; margin-top: 8px; }
+  
+  footer { text-align: center; padding: 40px; color: #444; font-size: 13px; }
+  
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 28px; }
+    .hero .stats { flex-direction: column; gap: 16px; }
+    .creator { flex-direction: column; text-align: center; }
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="logo">🐟</div>
+  <h1>Miro<span>Fish</span></h1>
+  <p class="tagline">A simple and universal swarm intelligence engine that generates thousands of AI agents, drops them into a virtual world, and watches them predict the future.</p>
+  
+  <a href="https://github.com/666ghj/MiroFish" class="cta">View on GitHub</a>
+  <a href="https://github.com/666ghj/MiroFish/blob/main/README-EN.md" class="cta secondary">Documentation</a>
+  
+  <div class="stats">
+    <div class="stat"><div class="num">28K+</div><div class="label">GitHub Stars</div></div>
+    <div class="stat"><div class="num">3.4K</div><div class="label">Forks</div></div>
+    <div class="stat"><div class="num">$4M</div><div class="label">Funding (24hrs)</div></div>
+    <div class="stat"><div class="num">#1</div><div class="label">GitHub Trending</div></div>
+  </div>
+</div>
+
+<div class="what-it-does">
+  <h2>How It <span>Works</span></h2>
+  <div class="steps">
+    <div class="step">
+      <div class="num">01</div>
+      <h3>Feed It a Document</h3>
+      <p>Upload any text — a news article, policy paper, market report, or research paper. MiroFish extracts every entity, relationship, and idea using GraphRAG.</p>
+    </div>
+    <div class="step">
+      <div class="num">02</div>
+      <h3>Generate AI Agents</h3>
+      <p>Thousands of autonomous agents are created, each with their own personality, beliefs, emotional state, MBTI type, and behavioral patterns derived from the document.</p>
+    </div>
+    <div class="step">
+      <div class="num">03</div>
+      <h3>Simulate the World</h3>
+      <p>Agents interact on a simulated social platform — posting, reacting, debating. Inject variables ("pass this law") and watch the entire society respond in real time.</p>
+    </div>
+    <div class="step">
+      <div class="num">04</div>
+      <h3>Predict the Future</h3>
+      <p>Analyze the simulation results, interview focus groups of agents, and generate structured prediction reports with evidence from the knowledge graph.</p>
+    </div>
+  </div>
+</div>
+
+<section>
+  <h2>Use <span>Cases</span></h2>
+  <div class="use-cases">
+    <div class="use-case">
+      <div class="icon">🗳️</div>
+      <h3>Election Prediction</h3>
+      <p>Simulate voter populations reacting to campaign events, debates, and policy announcements.</p>
+    </div>
+    <div class="use-case">
+      <div class="icon">📈</div>
+      <h3>Market Analysis</h3>
+      <p>Model how consumers react to product launches, pricing changes, or competitor moves.</p>
+    </div>
+    <div class="use-case">
+      <div class="icon">📰</div>
+      <h3>Media & PR</h3>
+      <p>Predict public sentiment before a press release drops. Test messaging with simulated audiences.</p>
+    </div>
+    <div class="use-case">
+      <div class="icon">⚖️</div>
+      <h3>Policy Impact</h3>
+      <p>Test how new laws or regulations affect different population segments before implementation.</p>
+    </div>
+    <div class="use-case">
+      <div class="icon">🌍</div>
+      <h3>Geopolitical Modeling</h3>
+      <p>Simulate international relations, treaty impacts, and conflict scenarios with nation-state agents.</p>
+    </div>
+    <div class="use-case">
+      <div class="icon">🔬</div>
+      <h3>Academic Research</h3>
+      <p>Run social science experiments at scale without real human subjects. Test hypotheses instantly.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Tech <span>Stack</span></h2>
+  <div class="tech-stack">
+    <span class="tech">Python</span>
+    <span class="tech">GraphRAG</span>
+    <span class="tech">Zep Cloud (Memory)</span>
+    <span class="tech">OASIS Framework</span>
+    <span class="tech">OpenAI / Qwen LLM</span>
+    <span class="tech">Neo4j (Knowledge Graph)</span>
+    <span class="tech">Flask Backend</span>
+    <span class="tech">React Frontend</span>
+  </div>
+  
+  <div class="architecture">
+Document → Text Processing → GraphRAG Entity Extraction
+    ↓
+Knowledge Graph (Zep Cloud)
+    ↓
+Entity → Agent Profile Generator (LLM-powered)
+    ↓
+OASIS Social Simulation Platform
+    ├── Twitter-style interactions
+    └── Reddit-style discussions
+    ↓
+Report Agent (analyzes simulation + interviews agents)
+    ↓
+Structured Prediction Report</div>
+</section>
+
+<div class="creator">
+  <img src="https://avatars.githubusercontent.com/u/91984939" alt="Guo Hangjiang" />
+  <div class="info">
+    <h3>Guo Hangjiang (BaiFu)</h3>
+    <p>20-year-old senior at Beijing University of Posts and Telecommunications. Previously built BettaFish, a multi-agent public opinion analysis tool that hit #1 on GitHub trending with 20,000 stars in one week.</p>
+    <div class="links">
+      <a href="https://github.com/666ghj">GitHub @666ghj</a>
+      <a href="https://github.com/666ghj/MiroFish">MiroFish Repo</a>
+    </div>
+  </div>
+</div>
+
+<div class="funding">
+  <div class="amount">$4,000,000</div>
+  <p class="from">Raised from Chen Tianqiao (Shanda Group) within 24 hours of launch</p>
+  <p style="color:#666;font-size:14px;margin-top:8px;">30 million yuan investment — before the project even had a demo video</p>
+</div>
+
+<footer>
+  <p>This is a showcase page. MiroFish is built by <a href="https://github.com/666ghj" style="color:#3b82f6;text-decoration:none;">@666ghj</a>.</p>
+  <p style="margin-top:4px;">Original repo: <a href="https://github.com/666ghj/MiroFish" style="color:#3b82f6;text-decoration:none;">github.com/666ghj/MiroFish</a></p>
+</footer>
+
+</body>
+</html>
